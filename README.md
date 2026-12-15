@@ -1,12 +1,11 @@
-# Intro
-This website is a my own resume.
+# Ivan Samchuk — résumé site
 
-# About
-Created by Ivan Samchuk for (Binary studio academy), 2020.
+Static, dependency-free personal site (English + Ukrainian).
 
-# Thanksgiving
-* Volodymyr Kushnir
-* binary-studio-academy repository
-* other guys whose parts of code I stole 😊
+- `index.html` — English, `uk-ua/index.html` — Ukrainian
+- `assets/css/style.css` — single stylesheet (light/dark theme, print styles)
+- `assets/img/` — optimized images
+- `robots.txt`, `sitemap.xml` — crawler hints
 
-powered by Github
+No build step, no JavaScript, no third-party requests. Deploy as-is (GitHub Pages).
+Print the page (Ctrl/Cmd+P) for a clean one-column PDF.

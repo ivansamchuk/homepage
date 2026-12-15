@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Ivan Samchuk — résumé site
+   Plain CSS, no build step, no external requests.
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-alt: #f0f4f2;
+  --text: #17211c;
+  --text-muted: #4b5a52;
+  --border: #dbe3df;
+  --accent: #1d6b48;
+  --accent-strong: #14523a;
+  --accent-soft: #e3f1ea;
+  --focus: #0b57d0;
+
+  --radius: 12px;
+  --gap: clamp(1.25rem, 2.5vw, 2rem);
+  --measure: 62rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512;
+    --surface: #161e1a;
+    --surface-alt: #1c2621;
+    --text: #e8efeb;
+    --text-muted: #a5b4ac;
+    --border: #2a362f;
+    --accent: #5fc596;
+    --accent-strong: #86dab1;
+    --accent-soft: #1d2e26;
+    --focus: #8ab4f8;
+  }
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 400 1rem/1.6 var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-strong);
+  color: #fff;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+/* 3. Layout ---------------------------------------------------------------- */
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 30px rgb(0 0 0 / 0.05);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem) 0;
+  font-size: 0.875rem;
+}
+.lang-switch { display: flex; gap: 0.25rem; }
+.lang-switch a,
+.lang-switch span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.lang-switch [aria-current] { background: var(--accent-soft); color: var(--accent-strong); }
+.lang-switch a:hover { background: var(--surface-alt); }
+
+/* 4. Header ---------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  align-items: center;
+  padding: 0.5rem clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+}
+
+.role {
+  margin-top: 0.4rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.focus {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.contacts li { display: flex; align-items: baseline; gap: 0.4rem; }
+.contacts .label { color: var(--text-muted); }
+.contacts a { overflow-wrap: anywhere; }
+
+/* 5. Body grid ------------------------------------------------------------- */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-areas:
+    "summary    side"
+    "experience side";
+  gap: var(--gap) clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.summary    { grid-area: summary; }
+.experience { grid-area: experience; }
+.side       { grid-area: side; display: grid; gap: var(--gap); align-content: start; }
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 750;
+  color: var(--accent-strong);
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.summary p { max-width: 68ch; }
+
+/* 6. Experience ------------------------------------------------------------ */
+.job + .job {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+}
+.job h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.job time,
+.job .period {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.company {
+  margin-top: 0.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.company a { font-weight: 600; }
+
+.job ul {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.job li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.job li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.72em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.job li strong { font-weight: 650; }
+.metric { font-weight: 700; color: var(--accent-strong); }
+
+/* 7. Sidebar blocks -------------------------------------------------------- */
+.skill-group + .skill-group { margin-top: 0.9rem; }
+.skill-group h3 {
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips li {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.entry + .entry { margin-top: 0.9rem; }
+.entry h3 { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.entry .meta { font-size: 0.9rem; color: var(--text-muted); }
+.entry p + p { margin-top: 0.1rem; }
+
+.lang-list { display: grid; gap: 0.35rem; }
+.lang-list li { display: flex; justify-content: space-between; gap: 1rem; }
+.lang-list .level { color: var(--text-muted); }
+
+/* 8. Responsive ------------------------------------------------------------ */
+@media (max-width: 52rem) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "summary"
+      "experience"
+      "side";
+  }
+}
+
+@media (max-width: 36rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .avatar { width: 112px; height: 112px; }
+  .contacts { flex-direction: column; }
+}
+
+/* 9. Print / PDF export ---------------------------------------------------- */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --surface-alt: #fff; --text: #000;
+    --text-muted: #333; --border: #bbb; --accent: #14523a;
+    --accent-strong: #14523a; --accent-soft: #fff;
+  }
+  @page { margin: 14mm; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .page { padding: 0; max-width: none; }
+  .sheet { border: 0; box-shadow: none; border-radius: 0; }
+  .toolbar, .skip-link { display: none; }
+  .job, .entry, .skill-group { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .chips li { border-color: #bbb; }
+  .avatar { box-shadow: none; }
+}
